@@ -6,7 +6,8 @@ import LightningCSS from 'unplugin-lightningcss/rolldown';
 
 export default defineConfig([
   {
-    entry: ['./src/index.ts'],
+    entry: ['./src/lib1/index.ts'],
+    outDir: 'dist/lib1',
     external: ['react', 'react/jsx-runtime'],
     target: 'chrome120',
     platform: 'browser',
@@ -15,7 +16,26 @@ export default defineConfig([
     plugins: [
       LightningCSS({
         options: {
-          cssModules: false, // tsdown is already doing cssModules, don't double-process
+          cssModules: false,
+          targets: browserslistToTargets(browserslist(['>0.2%', 'not dead', 'not ie <= 11', 'not op_mini all'])),
+        },
+      }),
+      injectCssPlugin()
+    ],
+    tsconfig: './tsconfig.lib.json',
+  },
+  {
+    entry: ['./src/lib2/index.ts'],
+    outDir: './dist/lib2',
+    external: ['react', 'react/jsx-runtime'],
+    target: 'chrome120',
+    platform: 'browser',
+    dts: true,
+    sourcemap: true,
+    plugins: [
+      LightningCSS({
+        options: {
+          cssModules: false,
           targets: browserslistToTargets(browserslist(['>0.2%', 'not dead', 'not ie <= 11', 'not op_mini all'])),
         },
       }),
